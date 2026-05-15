@@ -115,6 +115,143 @@ const TopNav = ({ title }: { title: string }) => {
   );
 };
 
+const data = [
+  { label: 'Mon', value: 4500 },
+  { label: 'Tue', value: 6200 },
+  { label: 'Wed', value: 5800 },
+  { label: 'Thu', value: 7100 },
+  { label: 'Fri', value: 8400 },
+  { label: 'Sat', value: 6900 },
+  { label: 'Today', value: 12450 },
+];
+
+const W = 560, H = 220, PL = 52, PR = 16, PT = 16, PB = 36;
+const chartW = W - PL - PR;
+const chartH = H - PT - PB;
+const maxVal = 15000;
+const yTicks = [0, 3000, 6000, 9000, 12000, 15000];
+
+function xPos(i: number) { return PL + (i / (data.length - 1)) * chartW; }
+function yPos(v: number) { return PT + chartH - (v / maxVal) * chartH; }
+
+function smoothPath(pts: [number, number][], close = false) {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const cx = (x0 + x1) / 2;
+    d += ` C ${cx} ${y0}, ${cx} ${y1}, ${x1} ${y1}`;
+  }
+  if (close) {
+    d += ` L ${pts[pts.length - 1][0]} ${PT + chartH} L ${pts[0][0]} ${PT + chartH} Z`;
+  }
+  return d;
+}
+
+function ThroughputChart() {
+  const [hovered, setHovered] = React.useState<number | null>(null);
+  const pts: [number, number][] = data.map((d, i) => [xPos(i), yPos(d.value)]);
+  const linePath = smoothPath(pts);
+  const areaPath = smoothPath(pts, true);
+
+  return (
+    <div className="mt-2 w-full overflow-hidden">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} className="overflow-visible">
+        <defs>
+          <linearGradient id="throughput-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#4A7C59" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#4A7C59" stopOpacity="0" />
+          </linearGradient>
+          <filter id="dot-shadow">
+            <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#4A7C59" floodOpacity="0.4" />
+          </filter>
+        </defs>
+
+        {/* Grid lines + Y-axis labels */}
+        {yTicks.map(tick => {
+          const y = yPos(tick);
+          return (
+            <g key={tick}>
+              <line x1={PL} y1={y} x2={W - PR} y2={y}
+                stroke="#E5E0D8" strokeWidth="1" strokeDasharray={tick === 0 ? '0' : '4 3'} />
+              <text x={PL - 8} y={y + 4} textAnchor="end" fontSize="10" fill="#9CA3AF">
+                {tick === 0 ? '0' : `${tick / 1000}k`}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Area fill */}
+        <path d={areaPath} fill="url(#throughput-grad)" />
+
+        {/* Line */}
+        <path d={linePath} fill="none" stroke="#4A7C59" strokeWidth="2.5"
+          strokeLinecap="round" strokeLinejoin="round" />
+
+        {/* Dots + hover targets */}
+        {data.map((d, i) => {
+          const x = xPos(i);
+          const y = yPos(d.value);
+          const isHov = hovered === i;
+          return (
+            <g key={i}>
+              {/* Invisible large hit area */}
+              <rect
+                x={x - 20} y={PT} width={40} height={chartH + PB}
+                fill="transparent"
+                onMouseEnter={() => setHovered(i)}
+                onMouseLeave={() => setHovered(null)}
+                style={{ cursor: 'default' }}
+              />
+              {/* Vertical hover line */}
+              {isHov && (
+                <line x1={x} y1={PT} x2={x} y2={PT + chartH}
+                  stroke="#4A7C59" strokeWidth="1" strokeDasharray="3 3" opacity="0.5" />
+              )}
+              {/* Dot */}
+              <circle cx={x} cy={y} r={isHov ? 6 : 4}
+                fill={isHov ? '#4A7C59' : '#fff'}
+                stroke="#4A7C59" strokeWidth="2.5"
+                filter={isHov ? 'url(#dot-shadow)' : undefined}
+                style={{ transition: 'r 0.15s, fill 0.15s' }}
+              />
+              {/* Tooltip */}
+              {isHov && (
+                <g>
+                  <rect x={x - 36} y={y - 34} width={72} height={22} rx={4}
+                    fill="#1A1A1A" opacity="0.9" />
+                  <text x={x} y={y - 18} textAnchor="middle" fontSize="11"
+                    fill="#fff" fontWeight="600">
+                    {d.value.toLocaleString()} kg
+                  </text>
+                </g>
+              )}
+              {/* X-axis label */}
+              <text x={x} y={H - 6} textAnchor="middle" fontSize="10"
+                fill={i === data.length - 1 ? '#4A7C59' : '#9CA3AF'}
+                fontWeight={i === data.length - 1 ? '600' : '400'}>
+                {d.label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Legend */}
+      <div className="flex items-center gap-4 mt-1 px-1">
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-0.5 bg-[#4A7C59] rounded" />
+          <span className="text-xs text-[#6B7280]">Production (kg)</span>
+        </div>
+        <div className="ml-auto text-xs text-[#4A7C59] font-semibold">
+          Peak: 12,450 kg today
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Dashboard() {
   const alerts = [
     { id: 1, type: 'critical', message: 'Cold Store A: Temperature spike detected (4.2°C)', time: '12 mins ago' },
@@ -234,21 +371,7 @@ export function Dashboard() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="h-64 w-full mt-4 flex items-end justify-between gap-2 px-2">
-                    {/* CSS-based Bar Chart */}
-                    {[4500, 6200, 5800, 7100, 8400, 6900, 12450].map((val, i) => (
-                      <div key={i} className="w-full flex flex-col justify-end items-center group relative">
-                        <div className="opacity-0 group-hover:opacity-100 absolute -top-8 bg-[#1A1A1A] text-white text-xs py-1 px-2 rounded pointer-events-none transition-opacity">
-                          {val.toLocaleString()}kg
-                        </div>
-                        <div 
-                          className="w-full bg-[#4A7C59] rounded-t-sm hover:bg-[#3d664a] transition-colors"
-                          style={{ height: `${(val / 15000) * 100}%` }}
-                        ></div>
-                        <div className="mt-2 text-xs text-[#6B7280]">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Today'][i]}</div>
-                      </div>
-                    ))}
-                  </div>
+                  <ThroughputChart />
                 </CardContent>
               </Card>
 
