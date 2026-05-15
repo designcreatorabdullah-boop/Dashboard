@@ -1,0 +1,18 @@
+:root {
+  --background: 48 33% 97%;
+  --foreground: 0 0% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --primary: 138 25% 39%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 24 93% 55%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 40 15% 90%;
+  --muted-foreground: 24 5% 45%;
+  --border: 36 21% 88%;
+  --input: 36 21% 88%;
+  --ring: 138 25% 39%;
+  --radius: 0.5rem;
+}

@@ -1,0 +1,215 @@
+You are a senior product designer and frontend systems architect.
+
+Generate a COMPLETE clickable HTML prototype for a modern FMCG Manufacturing ERP Admin Panel using:
+- HTML
+- TailwindCSS
+- shadcn/ui design principles
+- Vanilla JS only (no React)
+- Lucide icons
+- Responsive layouts
+- Modular component architecture
+
+IMPORTANT:
+This is NOT a landing page.
+This is a FULL enterprise operations dashboard prototype with:
+- multiple pages
+- realistic workflows
+- clickable interactions
+- modal flows
+- drawer flows
+- tables
+- charts
+- alerts
+- timeline states
+- drill-downs
+- status indicators
+- analytics
+- workflow approvals
+- empty states
+- hover states
+- notifications
+- loading skeletons
+- filters
+- exports
+- tabs
+- accordions
+- mobile responsive behavior
+
+The output MUST feel like a real production-ready ERP used inside an avocado processing and agricultural manufacturing company in Africa.
+
+====================================================
+CORE DESIGN SYSTEM
+====================================================
+
+Create a reusable design system first.
+
+1. Typography System
+Use:
+- Inter font
+- Clear hierarchy
+- Dashboard readability
+- Production-floor friendly sizing
+
+Typography scale:
+- Display
+- H1
+- H2
+- H3
+- Body
+- Small
+- Caption
+
+2. Color System
+Use an African agricultural inspired palette:
+
+Primary:
+- warm avocado green
+- earthy green
+
+Secondary:
+- red soil clay
+- burnt orange
+
+Neutrals:
+- warm beige
+- stone
+- charcoal
+- soft cream
+
+Status colors:
+- success green
+- warning amber
+- critical red
+- info blue
+
+Create:
+- dark sidebar
+- soft cards
+- accessible contrast
+- muted backgrounds
+
+3. Spacing System
+Use 8px spacing scale consistently.
+
+4. Components
+Create reusable:
+- buttons
+- cards
+- tables
+- badges
+- tabs
+- dialogs
+- drawers
+- forms
+- filters
+- charts
+- notifications
+- timeline
+- KPI cards
+- step indicators
+- dropdowns
+- pagination
+- breadcrumbs
+- activity logs
+- status pills
+
+5. Icon Usage
+Use VERY minimal icons.
+Only where functionally necessary.
+
+6. Imagery & Theme
+Use subtle visual identity:
+- avocado farms
+- African villages
+- red soil roads
+- factory processing
+- agricultural logistics
+
+Do NOT overdecorate.
+Keep it enterprise and clean.
+
+====================================================
+APPLICATION STRUCTURE
+====================================================
+
+Create the application with these modules:
+
+1. Login & Authentication
+2. Dashboard Home
+3. User Management
+4. Procurement & Farmer Management
+5. Logistics & Gate Operations
+6. Warehouse & Inventory Tracking
+7. Production Management
+8. QC Management
+9. Sales & Order Fulfillment
+10. Maintenance & Facility Management
+11. Reporting & Analytics
+12. Settings & RBAC
+
+====================================================
+GLOBAL LAYOUT
+====================================================
+
+Create:
+- left sidebar
+- top navigation
+- notifications
+- profile menu
+- breadcrumb system
+- search
+- command palette
+- responsive collapse behavior
+
+Include:
+- desktop layout
+- tablet layout
+- mobile responsive layout
+
+====================================================
+MOST IMPORTANT PRIORITY MODULES
+====================================================
+
+These modules MUST have maximum depth:
+1. Production Processing
+2. Procurement Processing
+3. Inventory Tracking
+4. Order Processing
+
+These modules should feel enterprise-grade.
+
+====================================================
+1. PROCUREMENT & FARMER MANAGEMENT
+====================================================
+
+Create complete flows for:
+
+A. Requirement Management
+- Create procurement request
+- Product type
+- Quantity
+- Expected rate
+- Delivery timeline
+- Bulk creation
+- Requirement editing
+- Requirement version history
+
+B. Broadcast Engine
+- Broadcast to farmer groups
+- WhatsApp/SMS/App indicators
+- Category targeting
+- Delivery tracking
+
+C. Farmer Response Dashboard
+- Incoming responses
+- Compare price
+- Compare availability
+- Compare timelines
+- Shortlisting flow
+- Approval workflow
+
+D. Confirmed Orders
+- Digital agreements
+- Approval states
+- Procurement pipeline
+- Timeline tracking
